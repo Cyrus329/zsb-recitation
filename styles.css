@@ -234,7 +234,7 @@ input:focus {
 
 .mode-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-bottom: 12px;
 }
 
@@ -363,13 +363,21 @@ input:focus {
 }
 
 .cloze-input {
-  width: min(210px, 72vw);
-  min-height: 40px;
-  margin: 0 4px;
-  border-color: #cbd5e6;
-  background: #fffdf4;
+  width: min(220px, 70vw);
+  min-height: 42px;
+  margin: 0 5px;
+  border: 1px solid #cbd5e6;
+  border-radius: 10px;
+  background: #fffdf6;
+  color: var(--ink);
   font-weight: 900;
-  color: #192231;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cloze-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(36, 84, 214, 0.12);
 }
 
 .cloze-input.correct {
@@ -402,7 +410,11 @@ input:focus {
   color: var(--red);
 }
 
-.note-panel {
+.compact-list {
+  padding-top: 6px;
+}
+
+.method-panel {
   margin-top: 16px;
   padding: 14px;
   border: 1px solid rgba(180, 106, 20, 0.22);
@@ -410,7 +422,7 @@ input:focus {
   background: rgba(255, 249, 232, 0.72);
 }
 
-.note-heading {
+.method-heading {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -419,39 +431,40 @@ input:focus {
   margin-bottom: 10px;
 }
 
-.note-heading strong {
+.method-heading strong {
   font-size: 16px;
 }
 
-.note-heading span {
+.method-heading span {
   color: var(--muted);
   font-weight: 800;
   font-size: 13px;
 }
 
-.note-textarea {
-  width: 100%;
-  min-height: 82px;
-  resize: vertical;
-  border: 1px solid #ead7ab;
-  border-radius: 10px;
-  padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.86);
-  color: var(--ink);
-  font: inherit;
-  line-height: 1.55;
-  outline: none;
+.method-panel p {
+  margin: 0;
+  color: #4b3a20;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.75;
 }
 
-.note-textarea:focus {
-  border-color: var(--amber);
-  box-shadow: 0 0 0 3px rgba(180, 106, 20, 0.12);
-}
-
-.note-actions {
+.method-list {
   display: flex;
-  justify-content: flex-end;
-  margin-top: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.method-list span {
+  min-height: 30px;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: #fff;
+  border: 1px solid rgba(180, 106, 20, 0.16);
+  color: #765112;
+  font-size: 13px;
+  font-weight: 900;
 }
 
 .card-actions {
@@ -507,6 +520,165 @@ input:focus {
   place-items: center;
   text-align: center;
   color: var(--muted);
+}
+
+.cloud-dialog {
+  width: min(720px, calc(100vw - 28px));
+  max-height: min(820px, calc(100vh - 28px));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 26px 80px rgba(24, 33, 47, 0.24);
+}
+
+.cloud-dialog::backdrop {
+  background: rgba(24, 33, 47, 0.46);
+}
+
+.cloud-form {
+  padding: 20px;
+}
+
+.cloud-dialog-header,
+.cloud-dialog-actions,
+.cloud-link-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cloud-dialog-header {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.cloud-dialog-header h2 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: 0;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.cloud-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cloud-form-grid label {
+  display: grid;
+  gap: 7px;
+  color: #4f5968;
+  font-weight: 900;
+}
+
+.cloud-form-grid input[type="text"],
+.cloud-form-grid input[type="password"],
+.cloud-form-grid input[type="url"],
+.cloud-form-grid input:not([type]) {
+  width: 100%;
+}
+
+.cloud-wide-field {
+  grid-column: 1 / -1;
+}
+
+.cloud-public-option {
+  align-content: center;
+  grid-template-columns: auto 1fr;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7f9fd;
+}
+
+.cloud-public-option input {
+  width: 20px;
+  height: 20px;
+}
+
+.cloud-help,
+.cloud-status {
+  margin: 14px 0 0;
+  padding: 11px 12px;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+
+.cloud-help {
+  background: var(--blue-soft);
+  color: #344b80;
+}
+
+.cloud-status {
+  background: #f5f7fb;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.cloud-status[data-tone="loading"] {
+  background: var(--amber-soft);
+  color: #765112;
+}
+
+.cloud-status[data-tone="ok"] {
+  background: var(--green-soft);
+  color: #1f7650;
+}
+
+.cloud-status[data-tone="error"] {
+  background: var(--red-soft);
+  color: #9f3128;
+}
+
+.cloud-link-actions {
+  margin-top: 14px;
+}
+
+.cloud-dialog-actions {
+  justify-content: flex-end;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  position: sticky;
+  bottom: -20px;
+  z-index: 2;
+  padding-bottom: 20px;
+  background: #fff;
+}
+
+.readonly-badge {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid rgba(45, 155, 104, 0.25);
+  border-radius: 8px;
+  background: var(--green-soft);
+  color: #1f7650;
+  font-weight: 900;
+}
+
+.public-view .iphone-install-tip {
+  display: none;
+}
+
+.public-view .study-hero {
+  border-color: rgba(45, 155, 104, 0.25);
 }
 
 .toast {
@@ -597,6 +769,21 @@ input:focus {
   }
 
   .card-actions button {
+    width: 100%;
+  }
+
+  .cloud-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cloud-wide-field {
+    grid-column: auto;
+  }
+
+  .cloud-link-actions,
+  .cloud-dialog-actions,
+  .cloud-link-actions button,
+  .cloud-dialog-actions button {
     width: 100%;
   }
 }

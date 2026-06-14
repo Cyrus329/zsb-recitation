@@ -1,4 +1,4 @@
-const CACHE_NAME = "zsb-recitation-v3";
+const CACHE_NAME = "zsb-recitation-v6";
 const CACHE_ASSETS = [
   "./",
   "./index.html",

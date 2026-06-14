@@ -20,6 +20,7 @@
         <h1>专升本知识点背诵</h1>
       </div>
       <div class="topbar-actions">
+        <button class="secondary-button" id="cloudSyncButton" type="button">云同步</button>
         <button class="secondary-button" id="showDueButton" type="button">到期复习</button>
         <button class="secondary-button" id="showNewButton" type="button">新卡背诵</button>
         <button class="primary-button" id="showAllButton" type="button">全部抽查</button>
@@ -34,13 +35,13 @@
       <section class="study-hero" aria-label="今日背诵状态">
         <div class="hero-copy">
           <p class="eyebrow">Today Focus</p>
-          <h2>先背关键词，再用填空逼自己想出来</h2>
-          <p>适合专升本计算机这种记忆型考点：人名、年份、机器、原理都要能闭眼说出来。</p>
+          <h2>先理解框架，再背关键词，最后用填空检查自己</h2>
+          <p>计算机抓“人、机、原理、分类”，英语抓“谓语、主干、搭配、易混点”。背诵不是硬扛，是把知识点变成能做题的线索。</p>
         </div>
         <div class="hero-chips" aria-label="学习方法入口">
-          <span>填空输入</span>
-          <span>方法注记</span>
-          <span>到期复习</span>
+          <span>背诵知识点</span>
+          <span>理解方法</span>
+          <span>填空自测</span>
         </div>
       </section>
 
@@ -67,8 +68,8 @@
         <article class="study-panel">
           <div class="panel-heading">
             <div>
-              <p class="eyebrow">Computer</p>
-              <h2>计算机基础第 1 章</h2>
+              <p class="eyebrow">Zhuanshengben</p>
+              <h2>计算机 + 英语基础知识点</h2>
             </div>
             <select id="subjectFilter" aria-label="科目筛选">
               <option value="all">全部科目</option>
@@ -79,9 +80,8 @@
           </div>
 
           <div class="mode-row" aria-label="学习方式">
-            <button class="mode-button active" data-study-view="recite" type="button">背诵</button>
-            <button class="mode-button" data-study-view="cloze" type="button">填空</button>
-            <button class="mode-button" data-study-view="check" type="button">自测</button>
+            <button class="mode-button active" data-study-view="recite" type="button">背诵知识点</button>
+            <button class="mode-button" data-study-view="understand" type="button">理解方法</button>
           </div>
 
           <article class="recite-card" id="activeCard"></article>
@@ -102,6 +102,54 @@
       </section>
     </main>
   </div>
+
+  <dialog class="cloud-dialog" id="cloudDialog">
+    <form id="cloudForm" class="cloud-form">
+      <div class="cloud-dialog-header">
+        <div>
+          <p class="eyebrow">Cloud Save</p>
+          <h2>云存档与同步</h2>
+        </div>
+        <button class="icon-button" type="button" id="closeCloudButton" aria-label="关闭云同步">×</button>
+      </div>
+
+      <div class="cloud-form-grid">
+        <label>
+          <span>公开编号</span>
+          <input id="cloudSlugInput" maxlength="32" placeholder="例如：cyrus329" autocomplete="username" required>
+        </label>
+        <label>
+          <span>显示名称</span>
+          <input id="cloudNameInput" maxlength="32" placeholder="例如：Cyrus 的升本背诵">
+        </label>
+        <label>
+          <span>编辑密码</span>
+          <input id="cloudPinInput" type="password" minlength="4" maxlength="64" placeholder="至少 4 位，请自己记住" autocomplete="current-password" required>
+        </label>
+        <label class="cloud-public-option">
+          <input id="cloudPublicInput" type="checkbox" checked>
+          <span>允许别人通过公开链接只读查看</span>
+        </label>
+        <label class="cloud-wide-field">
+          <span>网页地址</span>
+          <input id="shareBaseUrlInput" type="url" value="https://cyrus329.github.io/zsb-recitation/" placeholder="https://用户名.github.io/仓库名/">
+        </label>
+      </div>
+
+      <p class="cloud-help">本机数据会继续保留。首次使用请先在 Supabase 执行本文件夹里的 <strong>supabase-setup.sql</strong>。</p>
+      <p class="cloud-status" id="cloudStatus" role="status" aria-live="polite">填写编号和编辑密码后，可以把当前进度保存到云端。</p>
+
+      <div class="cloud-link-actions">
+        <button class="secondary-button" type="button" id="copyPublicLinkButton">复制公开链接</button>
+        <button class="secondary-button" type="button" id="copyEditLinkButton">复制协作链接</button>
+      </div>
+      <div class="cloud-dialog-actions">
+        <button class="secondary-button" type="button" id="loadCloudButton">从云端加载</button>
+        <button class="secondary-button" type="button" id="cancelCloudButton">取消</button>
+        <button class="primary-button" type="submit" id="cloudSubmitButton">保存并开启同步</button>
+      </div>
+    </form>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
